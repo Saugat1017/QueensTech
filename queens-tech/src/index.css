@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy: #1A3556;
+    --navy-dark: #0E2139;
+    --navy-mid: #1F3F68;
+    --gold: #B8861A;
+    --gold-light: #D4A030;
+    --gold-hover: #9A7014;
+    --white: #ffffff;
+    --off-white: #F8F9FB;
+    --gray-100: #F1F3F6;
+    --gray-200: #E2E6EC;
+    --gray-400: #9AA3B0;
+    --gray-600: #4B5568;
+    --gray-800: #1F2937;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1F2937;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: left;
+    border: none;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #0E2139;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background: rgba(184, 134, 26, 0.2);
+    color: #0E2139;
+  }
+}
+
+@layer utilities {
+  .nav-scrolled {
+    background: #ffffff;
+    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-top {
+    background: transparent;
+  }
+
+  .btn-gold {
+    background-color: #B8861A;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    border: 2px solid #B8861A;
+  }
+
+  .btn-gold:hover {
+    background-color: #9A7014;
+    border-color: #9A7014;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(184, 134, 26, 0.35);
+  }
+
+  .btn-navy {
+    background-color: #1A3556;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    border: 2px solid #1A3556;
+  }
+
+  .btn-navy:hover {
+    background-color: #0E2139;
+    border-color: #0E2139;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-white {
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 2px solid rgba(255,255,255,0.6);
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline-white:hover {
+    background-color: rgba(255,255,255,0.12);
+    border-color: #ffffff;
+  }
+
+  .btn-outline-navy {
+    background-color: transparent;
+    color: #1A3556;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 2px solid #1A3556;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline-navy:hover {
+    background-color: #1A3556;
+    color: #ffffff;
+  }
+
+  .card-shadow {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .card-shadow:hover {
+    box-shadow: 0 12px 32px rgba(0,0,0,0.13), 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+  }
+
+  .img-cover {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #B8861A;
+  }
+
+  .divider {
+    height: 3px;
+    width: 48px;
+    background-color: #B8861A;
+    border-radius: 2px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to right,
+      rgba(14, 33, 57, 0.88) 0%,
+      rgba(14, 33, 57, 0.70) 55%,
+      rgba(14, 33, 57, 0.25) 100%
+    );
+  }
+
+  .page-banner-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(14, 33, 57, 0.82) 0%,
+      rgba(14, 33, 57, 0.72) 100%
+    );
+  }
+
+  .service-img-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(14, 33, 57, 0.75) 0%,
+      rgba(14, 33, 57, 0.15) 60%,
+      transparent 100%
+    );
+  }
+
+  .link-underline {
+    position: relative;
+    color: #1A3556;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #B8861A;
+    transition: width 0.25s ease;
+  }
+
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  .link-underline:hover {
+    color: #B8861A;
+  }
+
+  .stat-card {
+    border-left: 3px solid #B8861A;
+    padding-left: 1rem;
+  }
+}
